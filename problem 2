@@ -1,25 +1,14 @@
 n = int(input())
-
 arr = list(map(int, input().split()))
-
 k = int(input())
-
-# Check if transformation is possible
 remainder = arr[0] % k
-
 for num in arr:
     if num % k != remainder:
         print(-1)
         exit()
-
-# Sort array
 arr.sort()
-
-# Choose median as target
 target = arr[n // 2]
-
 operations = 0
-
 for num in arr:
     operations += abs(num - target) // k
 
